@@ -40,9 +40,14 @@ jobs:
 
       - name: Build web app
         env:
-          TELEGRAM_API_ID: ${{ vars.TELEGRAM_API_ID || '2040' }}
-          TELEGRAM_API_HASH: ${{ vars.TELEGRAM_API_HASH || 'b18441a1ff607e10a989891a5462e627' }}
-        run: npm run build:production
+          TELEGRAM_API_ID: ${{ vars.TELEGRAM_API_ID || secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH || vars.TELEGRAM_API_HASH }}
+        run: |
+          if [ -z "$TELEGRAM_API_ID" ] || [ -z "$TELEGRAM_API_HASH" ]; then
+            echo "Missing TELEGRAM_API_ID / TELEGRAM_API_HASH. Add them in GitHub repository Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          npm run build:production
 
       - name: Prepare web assets
         run: |
