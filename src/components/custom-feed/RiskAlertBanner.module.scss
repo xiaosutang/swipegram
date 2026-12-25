@@ -1,0 +1,76 @@
+@use "../../styles/mixins";
+
+.banner {
+  position: fixed;
+  z-index: 30;
+  top: calc(env(safe-area-inset-top, 0px) + 0.625rem);
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+
+  max-width: min(92vw, 27rem);
+  padding: 0.625rem 0.75rem 0.625rem 0.875rem;
+  border-radius: 1.25rem;
+
+  font-family: -apple-system, blinkmacsystemfont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.35;
+  color: #fff;
+
+  animation: risk-banner-in 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+
+  @include mixins.glass-surface-dark;
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  font-size: 1.125rem;
+  color: #ffd60a;
+}
+
+.text {
+  flex: 1 1 auto;
+}
+
+.closeButton {
+  cursor: var(--custom-cursor, pointer);
+
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.72);
+
+  background-color: rgba(255, 255, 255, 0.12);
+
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+  }
+}
+
+@keyframes risk-banner-in {
+  from {
+    transform: translate3d(-50%, -1.25rem, 0);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+    opacity: 1;
+  }
+}

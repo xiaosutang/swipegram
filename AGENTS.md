@@ -2,6 +2,11 @@
 
 Telegram web app using TypeScript and Teact, a custom React-like UI library. Code, comments, docs, commit messages, and PR titles follow @CODESTYLE.md. The rules below cover the workflow and project-specific subsystems.
 
+## Working rules (user-mandated)
+
+- Never run `git commit`, `git push`, or any other git write command; the user performs all commits and pushes.
+- Never modify code or files without explicit permission from the user for that specific change. Never infer permission from an earlier message or from a general task description.
+
 ## Scope and workflow
 
 - Keep changes directly related to the request. Search for existing types, functions, components, and hooks before adding them.

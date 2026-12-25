@@ -1,0 +1,513 @@
+@use "../../styles/mixins";
+
+.overlay {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+
+  position: fixed;
+  z-index: 15;
+  inset: 0;
+
+  overflow: hidden;
+
+  font-family: -apple-system, blinkmacsystemfont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  color: #fff;
+
+  background-color: #000;
+}
+
+.viewport {
+  touch-action: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+
+  &::before {
+    pointer-events: none;
+    content: "";
+
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    right: 0;
+    left: 0;
+
+    height: 8rem;
+
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.58), transparent);
+  }
+
+  &::after {
+    pointer-events: none;
+    content: "";
+
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 14rem;
+
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.74), transparent);
+  }
+}
+
+.slide {
+  will-change: transform;
+
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #000;
+}
+
+.slideAnimated {
+  transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #000;
+}
+
+.videoPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+}
+
+.likeBurst {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: 3;
+
+  font-size: 6rem;
+  line-height: 1;
+
+  animation: feed-like-burst 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pausedBadge {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+
+  font-size: 2rem;
+  color: rgba(255, 255, 255, 0.92);
+
+  background-color: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(1.25rem) saturate(180%);
+}
+
+.durationBadge {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: 3;
+  top: calc(env(safe-area-inset-top, 0px) + 4rem);
+  right: 0.875rem;
+
+  padding: 0.1875rem 0.5rem;
+  border-radius: 0.375rem;
+
+  font-size: 0.6875rem;
+  font-weight: var(--font-weight-medium);
+  color: rgba(255, 255, 255, 0.85);
+
+  background-color: rgba(0, 0, 0, 0.38);
+}
+
+.topBar {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  right: 0;
+  left: 0;
+
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: calc(env(safe-area-inset-top, 0px) + 0.5rem) 0.75rem 0.5rem;
+}
+
+.glassButton {
+  pointer-events: auto;
+  cursor: var(--custom-cursor, pointer);
+
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+
+  font-size: 1.125rem;
+  color: #fff;
+
+  background-color: rgba(28, 28, 30, 0.42);
+  backdrop-filter: blur(1.25rem) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0.25rem 0.75rem rgba(0, 0, 0, 0.25);
+
+  transition: transform 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    background-color: rgba(28, 28, 30, 0.58);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+.sourceSwitch {
+  pointer-events: auto;
+
+  display: flex;
+  gap: 0.125rem;
+
+  padding: 0.1875rem;
+  border-radius: 62.5rem;
+
+  background-color: rgba(28, 28, 30, 0.42);
+  backdrop-filter: blur(1.25rem) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.sourceOption {
+  cursor: var(--custom-cursor, pointer);
+
+  padding: 0.375rem 0.875rem;
+  border: 0;
+  border-radius: 62.5rem;
+
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-semibold);
+  color: rgba(255, 255, 255, 0.74);
+
+  background-color: transparent;
+
+  transition: background-color 0.18s ease, color 0.18s ease;
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+.sourceOptionActive {
+  color: #000;
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.22);
+
+  &:hover {
+    color: #000;
+  }
+}
+
+.topActions {
+  pointer-events: auto;
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+}
+
+.queueBadge {
+  pointer-events: auto;
+
+  padding: 0.25rem 0.5rem;
+  border-radius: 62.5rem;
+
+  font-size: 0.6875rem;
+  font-weight: var(--font-weight-semibold);
+  color: #ffd60a;
+
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(1.25rem) saturate(180%);
+}
+
+.actionBar {
+  position: absolute;
+  z-index: 4;
+  right: 0.625rem;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 6.5rem);
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.actionItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.actionButton {
+  cursor: var(--custom-cursor, pointer);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+
+  font-size: 1.5rem;
+  color: #fff;
+
+  background-color: rgba(28, 28, 30, 0.42);
+  backdrop-filter: blur(1.25rem) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0.25rem 0.75rem rgba(0, 0, 0, 0.25);
+
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background-color: rgba(28, 28, 30, 0.58);
+  }
+
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+.actionButtonLiked {
+  color: #ff375f;
+  background-color: rgba(255, 55, 95, 0.2);
+  animation: feed-like-pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &:hover {
+    background-color: rgba(255, 55, 95, 0.28);
+  }
+}
+
+.actionButtonFavorited {
+  color: #ffd60a;
+  background-color: rgba(255, 214, 10, 0.18);
+
+  &:hover {
+    background-color: rgba(255, 214, 10, 0.26);
+  }
+}
+
+.actionButtonSaving {
+  color: #34c759;
+  background-color: rgba(52, 199, 89, 0.18);
+
+  &:hover {
+    background-color: rgba(52, 199, 89, 0.26);
+  }
+}
+
+.actionButtonDisabled {
+  cursor: default;
+  opacity: 0.38;
+}
+
+.actionLabel {
+  font-size: 0.6875rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.1;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 0.1875rem rgba(0, 0, 0, 0.55);
+}
+
+.infoBar {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: 3;
+  right: 4.5rem;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
+  left: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+
+  padding: 0 1rem;
+}
+
+.chatTitle {
+  overflow: hidden;
+
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  color: #fff;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 0.25rem rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+}
+
+.caption {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 0.25rem rgba(0, 0, 0, 0.55);
+}
+
+.stateLayer {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 1.5rem;
+
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(1.25rem) saturate(180%);
+}
+
+.stateCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  align-items: center;
+
+  max-width: 18rem;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+
+  text-align: center;
+
+  background-color: rgba(28, 28, 30, 0.62);
+  backdrop-filter: blur(1.5rem) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0.75rem 2rem rgba(0, 0, 0, 0.35);
+}
+
+.stateText {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.stateActions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.primaryButton {
+  cursor: var(--custom-cursor, pointer);
+
+  padding: 0.5625rem 1.125rem;
+  border: 0;
+  border-radius: 62.5rem;
+
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-semibold);
+  color: #000;
+
+  background-color: #fff;
+
+  transition: opacity 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.secondaryButton {
+  cursor: var(--custom-cursor, pointer);
+
+  padding: 0.5625rem 1.125rem;
+  border: 0;
+  border-radius: 62.5rem;
+
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-semibold);
+  color: #fff;
+
+  background-color: rgba(255, 255, 255, 0.14);
+
+  transition: background-color 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes feed-like-burst {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+
+  30% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.35) translateY(-2rem);
+    opacity: 0;
+  }
+}
+
+@keyframes feed-like-pop {
+  0% {
+    transform: scale(0.8);
+  }
+
+  60% {
+    transform: scale(1.14);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}

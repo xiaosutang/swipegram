@@ -70,6 +70,7 @@ import DeleteMessageModal from '../common/DeleteMessageModal.async';
 import StickerSetModal from '../common/StickerSetModal.async';
 import UnreadCount from '../common/UnreadCounter';
 import Wallpaper from '../common/Wallpaper';
+import CustomFeedRoot from '../custom-feed/CustomFeedRoot';
 import LeftColumn from '../left/LeftColumn';
 import MediaViewer from '../mediaViewer/MediaViewer.async';
 import ReactionPicker from '../middle/message/reactions/ReactionPicker.async';
@@ -699,6 +700,7 @@ const Main = ({
       />
       <GameModal openedGame={openedGame} gameTitle={gameTitle} />
       <DownloadManager />
+      <CustomFeedRoot />
       <ConfettiContainer />
       {IS_WAVE_TRANSFORM_SUPPORTED && <WaveContainer />}
       <PhoneCall isActive={isPhoneCallActive} />

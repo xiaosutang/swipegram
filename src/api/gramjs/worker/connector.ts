@@ -16,6 +16,7 @@ import {
   addLoadListener, Bundles, getModuleFromMemory, loadBundle,
 } from '../../../util/moduleLoader';
 import { ACCOUNT_SLOT, DATA_BROADCAST_CHANNEL_NAME } from '../../../util/multiaccount';
+import { observeApiCall, observeApiError } from '../../../util/riskGuard';
 import { pause, throttleWithTickEnd } from '../../../util/schedulers';
 
 type RequestState = {
@@ -301,6 +302,9 @@ export function callApi<T extends keyof Methods>(fnName: T, ...args: MethodArgs<
     name: fnName,
     args,
   });
+
+  observeApiCall(fnName, args);
+  promise.then(undefined, (err) => observeApiError(err));
 
   // Some TypeScript magic to make sure `VirtualClass` is never returned from any method
   if (DEBUG) {

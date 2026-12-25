@@ -32,6 +32,7 @@ import useLastCallback from '../../../hooks/useLastCallback';
 import Icon from '../../common/icons/Icon';
 import MainMenuDropdown from '../../common/MainMenuDropdown';
 import PeerChip from '../../common/PeerChip';
+import FeedEntryButton from '../../custom-feed/FeedEntryButton';
 import StoryToggler from '../../story/StoryToggler';
 import Button from '../../ui/Button';
 import SearchInput from '../../ui/SearchInput';
@@ -284,6 +285,7 @@ const LeftMainHeader = ({
             canShow={withStoryToggler}
           />
         </SearchInput>
+        <FeedEntryButton />
         {isCurrentUserPremium && <StatusButton />}
         {hasPasscode && (
           <Button

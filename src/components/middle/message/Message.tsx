@@ -194,6 +194,7 @@ import RankBadge from '../../common/RankBadge';
 import ReactionStaticEmoji from '../../common/reactions/ReactionStaticEmoji';
 import Sparkles from '../../common/Sparkles';
 import UnsupportedPlate from '../../common/UnsupportedPlate';
+import VideoSaveButton from '../../custom-feed/VideoSaveButton';
 import Button from '../../ui/Button';
 import ConfirmDialog from '../../ui/ConfirmDialog';
 import InputText from '../../ui/InputText';
@@ -1783,6 +1784,9 @@ const Message = ({
             lastPlaybackTimestamp={lastPlaybackTimestamp}
             onClick={handleVideoMediaClick}
             onCancelUpload={handleCancelUpload}
+            overlay={video.mediaType === 'video' && !video.isGif ? (
+              <VideoSaveButton chatId={chatId} message={message} />
+            ) : undefined}
           />
         )}
       </>

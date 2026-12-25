@@ -1,0 +1,50 @@
+name: Swipegram
+options:
+  bundleIdPrefix: com.swipegram
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGNING_REQUIRED: NO
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  Swipegram:
+    type: application
+    platform: iOS
+    sources:
+      - path: Swipegram
+        excludes:
+          - Info.plist
+          - web
+      - path: Swipegram/web
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.swipegram.app
+        PRODUCT_NAME: Swipegram
+        INFOPLIST_FILE: Swipegram/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+        ENABLE_BITCODE: NO
+
+schemes:
+  Swipegram:
+    build:
+      targets:
+        Swipegram: all
+    run:
+      config: Release
+    archive:
+      config: Release

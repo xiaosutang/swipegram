@@ -1,3 +1,4 @@
+import type { TeactNode } from '../../../lib/teact/teact';
 import { memo, useEffect, useRef, useState } from '../../../lib/teact/teact';
 import { getActions, getGlobal } from '../../../global';
 
@@ -50,6 +51,7 @@ export type OwnProps<T> = {
   className?: string;
   clickArg?: T;
   isMediaNsfw?: boolean;
+  overlay?: TeactNode;
   observeIntersectionForLoading?: ObserveFn;
   observeIntersectionForPlaying?: ObserveFn;
   onClick?: (arg: T, e: React.MouseEvent<HTMLElement>) => void;
@@ -69,6 +71,7 @@ const Video = <T,>({
   isDownloading,
   isProtected,
   className,
+  overlay,
   lastPlaybackTimestamp,
   clickArg,
   isMediaNsfw,
@@ -373,6 +376,7 @@ const Video = <T,>({
           style={`--_progress: ${Math.floor((lastPlaybackTimestamp / duration) * 100)}%`}
         />
       )}
+      {overlay}
       {shouldRenderNsfwModal && (
         <SensitiveContentConfirmModal
           isOpen={isNsfwModalOpen}

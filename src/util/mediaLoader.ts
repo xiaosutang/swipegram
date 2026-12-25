@@ -13,7 +13,7 @@ import {
 } from '../config';
 import { callApi, cancelApiProgress } from '../api/gramjs';
 import {
-  IS_OPUS_SUPPORTED, IS_PROGRESSIVE_SUPPORTED,
+  IS_OPUS_SUPPORTED, IS_PROGRESSIVE_SUPPORTED, IS_SERVICE_WORKER_SUPPORTED,
 } from './browser/windowEnvironment';
 import * as cacheApi from './cacheApi';
 import { fetchBlob } from './files';
@@ -162,6 +162,7 @@ function getDownloadUrl(url: string) {
 
 // The service worker serves only download URLs it signed, so other sites cannot trigger downloads
 export function signDownloadUrl(url: string) {
+  if (!IS_SERVICE_WORKER_SUPPORTED) return Promise.resolve(url);
   const { controller } = navigator.serviceWorker;
   if (!controller) return Promise.resolve(url);
 
